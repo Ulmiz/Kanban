@@ -1,0 +1,12 @@
+# Configuración local con credenciales sensibles
+config/config.local.php
+
+# Logs generados en ejecución
+storage/logs/*.log
+
+# Archivos de sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
