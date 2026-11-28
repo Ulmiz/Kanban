@@ -8,13 +8,13 @@ Fuente de verdad del backlog (`SISTEMADEG-1` a `SISTEMADEG-18`). Marcar `[x]` ú
 
 | ID | Tarea / Subtarea | Dependencias | Inicio | Vence | Estado |
 | --- | --- | --- | --- | --- | --- |
-| `SISTEMADEG-1` | **Tarea 1. Registrar estudiantes y habilitar profesores** | — | 2026-11-25 | 2026-11-26 | `[ ]` |
+| `SISTEMADEG-1` | **Tarea 1. Registrar estudiantes y habilitar profesores** | — | 2026-11-25 | 2026-11-26 | `[x]` |
 | `SISTEMADEG-2` | Subtarea 1.1. Crear la tabla de usuarios y la conexión | — | 2026-11-25 | 2026-11-25 | `[x]` |
-| `SISTEMADEG-3` | Subtarea 1.2. Crear el formulario de registro | `1.1` | 2026-11-25 | 2026-11-25 | `[ ]` |
-| `SISTEMADEG-4` | Subtarea 1.3. Validar los datos del registro | `1.1`, `1.2` | 2026-11-25 | 2026-11-26 | `[ ]` |
-| `SISTEMADEG-5` | Subtarea 1.4. Guardar la cuenta del estudiante | `1.3` | 2026-11-26 | 2026-11-26 | `[ ]` |
-| `SISTEMADEG-6` | Subtarea 1.5. Crear el script de habilitación de profesores | `1.1`, `1.3`, `1.4` | 2026-11-26 | 2026-11-26 | `[ ]` |
-| `SISTEMADEG-7` | Subtarea 1.6. Verificar el registro y la habilitación de cuentas | `1.4`, `1.5` | 2026-11-26 | 2026-11-26 | `[ ]` |
+| `SISTEMADEG-3` | Subtarea 1.2. Crear el formulario de registro | `1.1` | 2026-11-25 | 2026-11-25 | `[x]` |
+| `SISTEMADEG-4` | Subtarea 1.3. Validar los datos del registro | `1.1`, `1.2` | 2026-11-25 | 2026-11-26 | `[x]` |
+| `SISTEMADEG-5` | Subtarea 1.4. Guardar la cuenta del estudiante | `1.3` | 2026-11-26 | 2026-11-26 | `[x]` |
+| `SISTEMADEG-6` | Subtarea 1.5. Crear el script de habilitación de profesores | `1.1`, `1.3`, `1.4` | 2026-11-26 | 2026-11-26 | `[x]` |
+| `SISTEMADEG-7` | Subtarea 1.6. Verificar el registro y la habilitación de cuentas | `1.4`, `1.5` | 2026-11-26 | 2026-11-26 | `[x]` |
 | `SISTEMADEG-8` | **Tarea 2. Permitir que profesores y estudiantes inicien y cierren sesión** | `Tarea 1` | 2026-11-26 | 2026-11-27 | `[ ]` |
 | `SISTEMADEG-9` | Subtarea 2.1. Crear el formulario de inicio de sesión | `1.2` | 2026-11-26 | 2026-11-26 | `[ ]` |
 | `SISTEMADEG-10` | Subtarea 2.2. Validar las credenciales | `1.1`, `2.1` | 2026-11-26 | 2026-11-26 | `[ ]` |
@@ -40,37 +40,37 @@ Fuente de verdad del backlog (`SISTEMADEG-1` a `SISTEMADEG-18`). Marcar `[x]` ú
 - [x] PHP puede conectarse a MySQL y consultar la tabla (`public/health.php` en verde).
 
 #### `SISTEMADEG-3` — Subtarea 1.2. Crear el formulario de registro
-- [ ] El formulario muestra los campos nombre, correo y contraseña.
-- [ ] El usuario puede enviar los datos mediante el botón “Registrarse”.
-- [ ] El formulario corresponde al registro de estudiantes.
-- [ ] Las etiquetas y los mensajes se presentan en español.
+- [x] El formulario muestra los campos nombre, correo y contraseña.
+- [x] El usuario puede enviar los datos mediante el botón “Registrarse”.
+- [x] El formulario corresponde al registro de estudiantes.
+- [x] Las etiquetas y los mensajes se presentan en español.
 
 #### `SISTEMADEG-4` — Subtarea 1.3. Validar los datos del registro
-- [ ] PHP rechaza campos obligatorios vacíos, incluyendo nombres formados únicamente por espacios.
-- [ ] Un correo con formato inválido muestra un mensaje y evita el registro.
-- [ ] Un correo ya registrado muestra un mensaje y evita crear otra cuenta.
-- [ ] Los datos válidos permiten continuar con el guardado.
+- [x] PHP rechaza campos obligatorios vacíos, incluyendo nombres formados únicamente por espacios.
+- [x] Un correo con formato inválido muestra un mensaje y evita el registro.
+- [x] Un correo ya registrado muestra un mensaje y evita crear otra cuenta.
+- [x] Los datos válidos permiten continuar con el guardado.
 
 #### `SISTEMADEG-5` — Subtarea 1.4. Guardar la cuenta del estudiante
-- [ ] Los datos válidos crean una sola cuenta.
-- [ ] La contraseña se guarda mediante `password_hash()`.
-- [ ] El servidor asigna automáticamente el rol `ESTUDIANTE`.
-- [ ] Modificar o añadir un rol en la solicitud mantiene el registro como estudiante.
-- [ ] Al guardarse correctamente, se muestra una confirmación.
+- [x] Los datos válidos crean una sola cuenta.
+- [x] La contraseña se guarda mediante `password_hash()`.
+- [x] El servidor asigna automáticamente el rol `ESTUDIANTE`.
+- [x] Modificar o añadir un rol en la solicitud mantiene el registro como estudiante.
+- [x] Al guardarse correctamente, se muestra una confirmación.
 
 #### `SISTEMADEG-6` — Subtarea 1.5. Crear el script de habilitación de profesores
-- [ ] Se ejecuta desde consola y permite proporcionar nombre, correo y contraseña.
-- [ ] Valida los campos y rechaza correos duplicados.
-- [ ] Guarda la contraseña mediante hash.
-- [ ] Asigna el rol `PROFESOR`.
-- [ ] Confirma la creación o informa el motivo del rechazo.
+- [x] Se ejecuta desde consola y permite proporcionar nombre, correo y contraseña.
+- [x] Valida los campos y rechaza correos duplicados.
+- [x] Guarda la contraseña mediante hash.
+- [x] Asigna el rol `PROFESOR`.
+- [x] Confirma la creación o informa el motivo del rechazo.
 
 #### `SISTEMADEG-7` — Subtarea 1.6. Verificar el registro y la habilitación de cuentas
-- [ ] Se comprueba un registro válido de estudiante y un alta válida de profesor.
-- [ ] Se prueban campos vacíos, correo inválido y correo duplicado.
-- [ ] Se comprueba que modificar la solicitud pública impide obtener el rol profesor.
-- [ ] Se verifica en MySQL que las contraseñas quedaron protegidas.
-- [ ] Los fallos detectados se corrigen y se vuelven a comprobar.
+- [x] Se comprueba un registro válido de estudiante y un alta válida de profesor.
+- [x] Se prueban campos vacíos, correo inválido y correo duplicado.
+- [x] Se comprueba que modificar la solicitud pública impide obtener el rol profesor.
+- [x] Se verifica en MySQL que las contraseñas quedaron protegidas.
+- [x] Los fallos detectados se corrigen y se vuelven a comprobar.
 
 ---
 

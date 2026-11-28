@@ -10,15 +10,15 @@ Este archivo concentra los casos de prueba requeridos para aprobar **Subtarea 1.
 
 | Caso | Escenario | Resultado esperado | Resultado obtenido | Estado | Fecha |
 | --- | --- | --- | --- | --- | --- |
-| `TC-1.1` | Registro válido de estudiante vía `POST /registro.php` | Crea 1 fila en `usuarios` con `rol = 'ESTUDIANTE'` y muestra confirmación en español. | *Pendiente* | `[ ]` | — |
-| `TC-1.2` | Registro con campos obligatorios vacíos | Rechaza el alta, muestra mensajes claros en español y no inserta en BD. | *Pendiente* | `[ ]` | — |
-| `TC-1.3` | Registro con nombre formado solo por espacios (`"   "`) | Rechaza el alta y no inserta en BD. | *Pendiente* | `[ ]` | — |
-| `TC-1.4` | Registro con correo inválido (`"correo-malo"`) | Muestra mensaje de correo inválido y no inserta en BD. | *Pendiente* | `[ ]` | — |
-| `TC-1.5` | Registro con correo ya existente | Muestra mensaje de correo duplicado y no crea cuenta adicional. | *Pendiente* | `[ ]` | — |
-| `TC-1.6` | Registro público manipulando `rol=PROFESOR` en el `POST` | Crea la cuenta únicamente con `rol = 'ESTUDIANTE'`. | *Pendiente* | `[ ]` | — |
-| `TC-1.7` | Alta válida de profesor con `php scripts/crear_profesor.php` | Crea 1 fila con `rol = 'PROFESOR'` y confirma en consola. | *Pendiente* | `[ ]` | — |
-| `TC-1.8` | Alta de profesor en consola con datos vacíos o correo duplicado | Rechaza la operación con motivo claro y código de salida distinto de `0`. | *Pendiente* | `[ ]` | — |
-| `TC-1.9` | Inspección directa en MySQL de `password_hash` | Todas las contraseñas comienzan con prefijo hash (`$2y$` / `$argon2...`), nunca texto plano. | *Pendiente* | `[ ]` | — |
+| `TC-1.1` | Registro válido de estudiante vía `POST /registro.php` | Crea 1 fila en `usuarios` con `rol = 'ESTUDIANTE'` y muestra confirmación en español. | Aprobado en `tests/verificar_tarea1.php`: mostró confirmación y creó 1 fila con `rol = ESTUDIANTE`. | `[x]` | 2026-11-26 |
+| `TC-1.2` | Registro con campos obligatorios vacíos | Rechaza el alta, muestra mensajes claros en español y no inserta en BD. | Aprobado: mostró los 3 mensajes de campo obligatorio sin insertar filas. | `[x]` | 2026-11-26 |
+| `TC-1.3` | Registro con nombre formado solo por espacios (`"   "`) | Rechaza el alta y no inserta en BD. | Aprobado: rechazó con `"El nombre es obligatorio."` sin insertar en BD. | `[x]` | 2026-11-26 |
+| `TC-1.4` | Registro con correo inválido (`"correo-malo"`) | Muestra mensaje de correo inválido y no inserta en BD. | Aprobado: mostró `"Ingresa un correo electrónico válido."` sin insertar. | `[x]` | 2026-11-26 |
+| `TC-1.5` | Registro con correo ya existente | Muestra mensaje de correo duplicado y no crea cuenta adicional. | Aprobado: mostró `"Ya existe una cuenta registrada con ese correo electrónico."` manteniendo 1 sola fila. | `[x]` | 2026-11-26 |
+| `TC-1.6` | Registro público manipulando `rol=PROFESOR` en el `POST` | Crea la cuenta únicamente con `rol = 'ESTUDIANTE'`. | Aprobado: guardó `tc1.tamper@sgap.test` con `rol = ESTUDIANTE`. | `[x]` | 2026-11-26 |
+| `TC-1.7` | Alta válida de profesor con `php scripts/crear_profesor.php` | Crea 1 fila con `rol = 'PROFESOR'` y confirma en consola. | Aprobado: confirmó en consola (`Rol: PROFESOR`, `exit=0`) y guardó 1 fila `PROFESOR`. | `[x]` | 2026-11-26 |
+| `TC-1.8` | Alta de profesor en consola con datos vacíos o correo duplicado | Rechaza la operación con motivo claro y código de salida distinto de `0`. | Aprobado: ambos rechazados con `exit=1`, mensajes claros en `STDERR` y BD sin cambios. | `[x]` | 2026-11-26 |
+| `TC-1.9` | Inspección directa en MySQL de `password_hash` | Todas las contraseñas comienzan con prefijo hash (`$2y$` / `$argon2...`), nunca texto plano. | Aprobado en MySQL y phpMyAdmin: los 3 hashes inician con `$2y$12$` y pasan `password_verify()`. | `[x]` | 2026-11-26 |
 
 ### Comandos guía para Subtarea 1.6
 

@@ -21,6 +21,9 @@ require __DIR__ . '/../views/layouts/header.php';
     </div>
     <div class="actions">
         <a class="btn btn-primary" href="<?= e(app_url('health.php')) ?>">Revisar estado del entorno</a>
+        <?php if (is_file(__DIR__ . '/registro.php')): ?>
+            <a class="btn btn-secondary" href="<?= e(app_url('registro.php')) ?>">Ir al registro de estudiantes</a>
+        <?php endif; ?>
     </div>
 </section>
 <?php
