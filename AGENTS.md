@@ -1,3 +1,4 @@
+
 # Guía para Agentes de Desarrollo (SGAP)
 
 Este archivo complementa a `GEMINI.md` para cualquier agente o asistente de programación que colabore en el proyecto **SGAP**.
@@ -13,4 +14,4 @@ Este archivo complementa a `GEMINI.md` para cualquier agente o asistente de prog
    - `specs/modulos/<modulo>/verification.md`
 4. Reutiliza los helpers ya existentes en `src/helpers/` (`config.php`, `logger.php`, `response.php`) y las vistas base en `views/layouts/` (`header.php`, `footer.php`).
 5. No agregues frameworks, Composer, npm ni pasos de build. Mantén el proyecto simple, legible y listo para ejecutarse con XAMPP o `php -S`.
-6. Al finalizar una subtarea verificada, marca los checkboxes en `tasks.md` y registra los resultados en `verification.md`.
+6. Al finalizar una subtarea verificada, genera siempre la evidencia visual en video (`.mp4`) y capturas (`.png`) conforme a `.agents/rules/evidencia-video.md`, marca los checkboxes en `tasks.md` y registra los resultados en `verification.md`.

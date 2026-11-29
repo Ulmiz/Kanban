@@ -6,6 +6,9 @@ require_once __DIR__ . '/../src/helpers/response.php';
 require_once __DIR__ . '/../src/db/conexion.php';
 require_once __DIR__ . '/../src/auth/validaciones.php';
 require_once __DIR__ . '/../src/auth/usuarios.php';
+require_once __DIR__ . '/../src/auth/sesion.php';
+
+iniciar_sesion_segura();
 
 $tituloPagina = 'Registro de estudiante';
 $errores = [];

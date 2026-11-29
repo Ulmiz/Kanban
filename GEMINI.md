@@ -19,6 +19,7 @@ Cuando el usuario te pida implementar una tarea o subtarea, sigue siempre estos 
 4. **Verificar cada criterio de aceptación**:
    - Comprueba la sintaxis PHP (`php -l`), la base de datos y las pruebas indicadas en `specs/modulos/<modulo>/verification.md`.
    - Si una subtarea es de verificación (`1.6`, `3.4`), ejecuta todas las pruebas y registra los resultados reales obtenidos.
+   - **Evidencia obligatoria en video (`.mp4`) y capturas (`.png`)**: siguiendo `.agents/rules/evidencia-video.md`, prueba siempre la subtarea en Chrome mediante el subagente `browser` para generar su grabación `.mp4` y capturas `.png` (incluso en tareas CLI/BD verificando el resultado en `phpMyAdmin` o `public/health.php`), guárdalas en los artefactos de la conversación y entrégalas junto con un artefacto `evidencia-subtarea-<X.Y>.md`, limpiando servidores y datos temporales al terminar.
 5. **Actualizar el estado SDD**:
    - Marca `[x]` únicamente en los criterios y subtareas realmente verificados dentro de `specs/modulos/<modulo>/tasks.md`.
    - Documenta la evidencia de pruebas en `specs/modulos/<modulo>/verification.md`.

@@ -15,14 +15,14 @@ Fuente de verdad del backlog (`SISTEMADEG-1` a `SISTEMADEG-18`). Marcar `[x]` ú
 | `SISTEMADEG-5` | Subtarea 1.4. Guardar la cuenta del estudiante | `1.3` | 2026-11-26 | 2026-11-26 | `[x]` |
 | `SISTEMADEG-6` | Subtarea 1.5. Crear el script de habilitación de profesores | `1.1`, `1.3`, `1.4` | 2026-11-26 | 2026-11-26 | `[x]` |
 | `SISTEMADEG-7` | Subtarea 1.6. Verificar el registro y la habilitación de cuentas | `1.4`, `1.5` | 2026-11-26 | 2026-11-26 | `[x]` |
-| `SISTEMADEG-8` | **Tarea 2. Permitir que profesores y estudiantes inicien y cierren sesión** | `Tarea 1` | 2026-11-26 | 2026-11-27 | `[ ]` |
-| `SISTEMADEG-9` | Subtarea 2.1. Crear el formulario de inicio de sesión | `1.2` | 2026-11-26 | 2026-11-26 | `[ ]` |
-| `SISTEMADEG-10` | Subtarea 2.2. Validar las credenciales | `1.1`, `2.1` | 2026-11-26 | 2026-11-26 | `[ ]` |
-| `SISTEMADEG-11` | Subtarea 2.3. Crear y conservar la sesión | `2.2` | 2026-11-26 | 2026-11-27 | `[ ]` |
-| `SISTEMADEG-12` | Subtarea 2.4. Redirigir al usuario según su rol | `2.3` | 2026-11-27 | 2026-11-27 | `[ ]` |
-| `SISTEMADEG-13` | Subtarea 2.5. Implementar y comprobar el cierre de sesión | `2.4` | 2026-11-27 | 2026-11-27 | `[ ]` |
+| `SISTEMADEG-8` | **Tarea 2. Permitir que profesores y estudiantes inicien y cierren sesión** | `Tarea 1` | 2026-11-26 | 2026-11-27 | `[x]` |
+| `SISTEMADEG-9` | Subtarea 2.1. Crear el formulario de inicio de sesión | `1.2` | 2026-11-26 | 2026-11-26 | `[x]` |
+| `SISTEMADEG-10` | Subtarea 2.2. Validar las credenciales | `1.1`, `2.1` | 2026-11-26 | 2026-11-26 | `[x]` |
+| `SISTEMADEG-11` | Subtarea 2.3. Crear y conservar la sesión | `2.2` | 2026-11-26 | 2026-11-27 | `[x]` |
+| `SISTEMADEG-12` | Subtarea 2.4. Redirigir al usuario según su rol | `2.3` | 2026-11-27 | 2026-11-27 | `[x]` |
+| `SISTEMADEG-13` | Subtarea 2.5. Implementar y comprobar el cierre de sesión | `2.4` | 2026-11-27 | 2026-11-27 | `[x]` |
 | `SISTEMADEG-14` | **Tarea 3. Garantizar el acceso a las funciones correspondientes a cada rol** | `Tarea 2` | 2026-11-26 | 2026-11-27 | `[ ]` |
-| `SISTEMADEG-15` | Subtarea 3.1. Comprobar la autenticación en páginas protegidas | `2.4`, `2.5` | 2026-11-26 | 2026-11-27 | `[ ]` |
+| `SISTEMADEG-15` | Subtarea 3.1. Comprobar la autenticación en páginas protegidas | `2.4`, `2.5` | 2026-11-26 | 2026-11-27 | `[x]` |
 | `SISTEMADEG-16` | Subtarea 3.2. Comprobar los permisos por rol | `3.1` | 2026-11-26 | 2026-11-27 | `[ ]` |
 | `SISTEMADEG-17` | Subtarea 3.3. Vincular el acceso con la identidad de la sesión | `3.2` | 2026-11-27 | 2026-11-27 | `[ ]` |
 | `SISTEMADEG-18` | Subtarea 3.4. Verificar los accesos del módulo completo | `3.3` | 2026-11-27 | 2026-11-27 | `[ ]` |
@@ -77,48 +77,48 @@ Fuente de verdad del backlog (`SISTEMADEG-1` a `SISTEMADEG-18`). Marcar `[x]` ú
 ### `SISTEMADEG-8` — Tarea 2. Permitir que profesores y estudiantes inicien y cierren sesión
 
 #### `SISTEMADEG-9` — Subtarea 2.1. Crear el formulario de inicio de sesión
-- [ ] Muestra los campos correo y contraseña y el botón “Iniciar sesión”.
-- [ ] Incluye un enlace al registro de estudiantes.
-- [ ] Envía las credenciales al procesamiento del acceso.
-- [ ] Presenta los errores en español y mantiene ocultos los caracteres de la contraseña.
+- [x] Muestra los campos correo y contraseña y el botón “Iniciar sesión”.
+- [x] Incluye un enlace al registro de estudiantes.
+- [x] Envía las credenciales al procesamiento del acceso.
+- [x] Presenta los errores en español y mantiene ocultos los caracteres de la contraseña.
 
 #### `SISTEMADEG-10` — Subtarea 2.2. Validar las credenciales
-- [ ] Consulta la cuenta mediante una consulta preparada.
-- [ ] Comprueba la contraseña mediante `password_verify()`.
-- [ ] Solo permite continuar cuando correo y contraseña coinciden con una cuenta.
-- [ ] Un correo inexistente y una contraseña incorrecta muestran el mismo mensaje genérico (`Credenciales incorrectas`).
-- [ ] Los campos vacíos impiden continuar.
+- [x] Consulta la cuenta mediante una consulta preparada.
+- [x] Comprueba la contraseña mediante `password_verify()`.
+- [x] Solo permite continuar cuando correo y contraseña coinciden con una cuenta.
+- [x] Un correo inexistente y una contraseña incorrecta muestran el mismo mensaje genérico (`Credenciales incorrectas`).
+- [x] Los campos vacíos impiden continuar.
 
 #### `SISTEMADEG-11` — Subtarea 2.3. Crear y conservar la sesión
-- [ ] La autenticación válida inicia la sesión PHP y renueva su identificador.
-- [ ] Guarda el identificador del usuario y el rol obtenido de la base de datos.
-- [ ] Las páginas protegidas reconocen al usuario durante la navegación.
-- [ ] Un intento de acceso fallido mantiene al visitante sin autenticar.
-- [ ] La sesión utiliza una cookie HTTP-only.
+- [x] La autenticación válida inicia la sesión PHP y renueva su identificador.
+- [x] Guarda el identificador del usuario y el rol obtenido de la base de datos.
+- [x] Las páginas protegidas reconocen al usuario durante la navegación.
+- [x] Un intento de acceso fallido mantiene al visitante sin autenticar.
+- [x] La sesión utiliza una cookie HTTP-only.
 
 #### `SISTEMADEG-12` — Subtarea 2.4. Redirigir al usuario según su rol
-- [ ] El profesor es dirigido al panel de cursos.
-- [ ] El estudiante es dirigido a su historial.
-- [ ] La redirección usa el rol verificado por el servidor.
-- [ ] Cada destino muestra una pantalla básica identificable y reconoce al usuario.
-- [ ] Se comprueba la redirección con una cuenta de cada rol.
+- [x] El profesor es dirigido al panel de cursos.
+- [x] El estudiante es dirigido a su historial.
+- [x] La redirección usa el rol verificado por el servidor.
+- [x] Cada destino muestra una pantalla básica identificable y reconoce al usuario.
+- [x] Se comprueba la redirección con una cuenta de cada rol.
 
 #### `SISTEMADEG-13` — Subtarea 2.5. Implementar y comprobar el cierre de sesión
-- [ ] Las pantallas de ambos roles ofrecen la opción “Cerrar sesión”.
-- [ ] Al ejecutarla, se eliminan los datos de sesión y la cookie correspondiente.
-- [ ] El usuario vuelve al inicio de sesión.
-- [ ] Una nueva solicitud a una página protegida exige ingresar nuevamente.
-- [ ] El cierre se prueba con profesor y estudiante.
+- [x] Las pantallas de ambos roles ofrecen la opción “Cerrar sesión”.
+- [x] Al ejecutarla, se eliminan los datos de sesión y la cookie correspondiente.
+- [x] El usuario vuelve al inicio de sesión.
+- [x] Una nueva solicitud a una página protegida exige ingresar nuevamente.
+- [x] El cierre se prueba con profesor y estudiante.
 
 ---
 
 ### `SISTEMADEG-14` — Tarea 3. Garantizar el acceso a las funciones correspondientes a cada rol
 
 #### `SISTEMADEG-15` — Subtarea 3.1. Comprobar la autenticación en páginas protegidas
-- [ ] Existe una comprobación compartida de sesión iniciada.
-- [ ] Las pantallas básicas de profesor y estudiante la ejecutan antes de mostrar contenido.
-- [ ] Una visita sin sesión redirige al login y detiene el procesamiento protegido.
-- [ ] Se comprueban visitas directas antes de ingresar y después de cerrar sesión.
+- [x] Existe una comprobación compartida de sesión iniciada.
+- [x] Las pantallas básicas de profesor y estudiante la ejecutan antes de mostrar contenido.
+- [x] Una visita sin sesión redirige al login y detiene el procesamiento protegido.
+- [x] Se comprueban visitas directas antes de ingresar y después de cerrar sesión.
 
 #### `SISTEMADEG-16` — Subtarea 3.2. Comprobar los permisos por rol
 - [ ] Existe una comprobación compartida del rol requerido.

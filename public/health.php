@@ -4,6 +4,9 @@ declare(strict_types=1);
 require_once __DIR__ . '/../src/helpers/config.php';
 require_once __DIR__ . '/../src/helpers/logger.php';
 require_once __DIR__ . '/../src/helpers/response.php';
+require_once __DIR__ . '/../src/auth/sesion.php';
+
+iniciar_sesion_segura();
 
 $config = cargar_config();
 $debug = (bool) ($config['app']['debug'] ?? false);
