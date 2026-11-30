@@ -14,7 +14,28 @@ require __DIR__ . '/../layouts/header.php';
         (<?= e((string) ($usuario['correo'] ?? '')) ?>).
     </div>
 
-    <p>
+    <table>
+        <thead>
+            <tr>
+                <th>ID de cuenta</th>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Rol de sesión</th>
+                <th>Creado en</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>#<?= e((string) ($usuario['id'] ?? '')) ?></td>
+                <td><?= e((string) ($usuario['nombre'] ?? '')) ?></td>
+                <td><?= e((string) ($usuario['correo'] ?? '')) ?></td>
+                <td><span class="badge"><?= e((string) ($usuario['rol'] ?? '')) ?></span></td>
+                <td><?= e((string) ($usuario['creado_en'] ?? '')) ?></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p style="margin-top: 1rem;">
         Aquí podrás consultar tu porcentaje de asistencia, faltas y participaciones acumuladas en los cursos donde estés inscrito.
     </p>
 </section>

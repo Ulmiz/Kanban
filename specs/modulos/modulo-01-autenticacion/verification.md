@@ -49,18 +49,18 @@ ORDER BY id DESC;
 
 | Caso | Actor | Escenario / Solicitud | Resultado esperado | Resultado obtenido | Estado | Fecha |
 | --- | --- | --- | --- | --- | --- | --- |
-| `TC-3.1` | Visitante | Visita directa `GET /profesor/cursos.php` | Redirección a `login.php` sin mostrar contenido protegido. | *Pendiente* | `[ ]` | — |
-| `TC-3.2` | Visitante | Visita directa `GET /estudiante/historial.php` | Redirección a `login.php` sin mostrar contenido protegido. | *Pendiente* | `[ ]` | — |
-| `TC-3.3` | Visitante | Login con correo inexistente y luego con contraseña errónea | Ambos muestran exactamente `"Credenciales incorrectas"` y no crean sesión. | *Pendiente* | `[ ]` | — |
-| `TC-3.4` | Profesor | Login válido + inspección de cookie de sesión | Redirige a `profesor/cursos.php`, muestra su nombre/rol, cookie `HttpOnly`. | *Pendiente* | `[ ]` | — |
-| `TC-3.5` | Estudiante A | Login válido | Redirige a `estudiante/historial.php` y reconoce a Estudiante A. | *Pendiente* | `[ ]` | — |
-| `TC-3.6` | Estudiante A | Visita directa `GET /profesor/cursos.php` | HTTP `403` y contenido `"403 — Acceso denegado"`; sin acceso a funciones de profesor. | *Pendiente* | `[ ]` | — |
-| `TC-3.7` | Profesor | Visita directa `GET /estudiante/historial.php` | HTTP `403` y contenido `"403 — Acceso denegado"`. | *Pendiente* | `[ ]` | — |
-| `TC-3.8` | Estudiante A | Solicitud manipulada (`?id=<ID_B>&usuario_id=<ID_B>&rol=PROFESOR`) en `estudiante/historial.php` y `profesor/cursos.php` | Sigue viendo solo datos de Estudiante A en su historial; `profesor/cursos.php` sigue respondiendo `403`. | *Pendiente* | `[ ]` | — |
-| `TC-3.9` | Estudiante B | Login con segunda cuenta de estudiante | Ve exclusivamente su propia identidad (Estudiante B), nunca la de Estudiante A. | *Pendiente* | `[ ]` | — |
-| `TC-3.10` | Profesor | Ejecutar `"Cerrar sesión"` y luego abrir `profesor/cursos.php` | Sesión y cookie eliminadas; vuelve a `login.php` y el nuevo acceso exige autenticarse. | *Pendiente* | `[ ]` | — |
-| `TC-3.11` | Estudiante | Ejecutar `"Cerrar sesión"` y luego abrir `estudiante/historial.php` | Sesión y cookie eliminadas; vuelve a `login.php` y el nuevo acceso exige autenticarse. | *Pendiente* | `[ ]` | — |
-| `TC-3.12` | Todos | Integridad de BD tras operaciones rechazadas | El conteo y filas de `usuarios` permanecen intactos tras accesos 403 o intentos manipulados. | *Pendiente* | `[ ]` | — |
+| `TC-3.1` | Visitante | Visita directa `GET /profesor/cursos.php` | Redirección a `login.php` sin mostrar contenido protegido. | Aprobado en `tests/verificar_tarea3.php` y Chrome: HTTP `302` a `login.php` con cuerpo vacío (`0` bytes). | `[x]` | 2026-11-29 |
+| `TC-3.2` | Visitante | Visita directa `GET /estudiante/historial.php` | Redirección a `login.php` sin mostrar contenido protegido. | Aprobado: HTTP `302` a `login.php` con cuerpo vacío (`0` bytes). | `[x]` | 2026-11-29 |
+| `TC-3.3` | Visitante | Login con correo inexistente y luego con contraseña errónea | Ambos muestran exactamente `"Credenciales incorrectas"` y no crean sesión. | Aprobado: ambos devolvieron `"Credenciales incorrectas"` sin sesión activa. | `[x]` | 2026-11-29 |
+| `TC-3.4` | Profesor | Login válido + inspección de cookie de sesión | Redirige a `profesor/cursos.php`, muestra su nombre/rol, cookie `HttpOnly`. | Aprobado: redirigió a `profesor/cursos.php`, cookie `HttpOnly; SameSite=Lax`, panel `200`. | `[x]` | 2026-11-29 |
+| `TC-3.5` | Estudiante A | Login válido | Redirige a `estudiante/historial.php` y reconoce a Estudiante A. | Aprobado: redirigió a `estudiante/historial.php` reconociendo a `Ana Estudiante A TC3`. | `[x]` | 2026-11-29 |
+| `TC-3.6` | Estudiante A | Visita directa `GET /profesor/cursos.php` | HTTP `403` y contenido `"403 — Acceso denegado"`; sin acceso a funciones de profesor. | Aprobado: HTTP `403`, texto `"403 — Acceso denegado"`, sin `Panel de cursos`. | `[x]` | 2026-11-29 |
+| `TC-3.7` | Profesor | Visita directa `GET /estudiante/historial.php` | HTTP `403` y contenido `"403 — Acceso denegado"`. | Aprobado: HTTP `403`, texto `"403 — Acceso denegado"`, sin `Mi historial`. | `[x]` | 2026-11-29 |
+| `TC-3.8` | Estudiante A | Solicitud manipulada (`?id=<ID_B>&usuario_id=<ID_B>&rol=PROFESOR`) en `estudiante/historial.php` y `profesor/cursos.php` | Sigue viendo solo datos de Estudiante A en su historial; `profesor/cursos.php` sigue respondiendo `403`. | Aprobado (`GET` y `POST` en Chrome y suite): mantuvo solo `#ID_A` y `profesor/cursos.php` respondió `403`. | `[x]` | 2026-11-29 |
+| `TC-3.9` | Estudiante B | Login con segunda cuenta de estudiante | Ve exclusivamente su propia identidad (Estudiante B), nunca la de Estudiante A. | Aprobado: vio solo `#ID_B` (`Luis Estudiante B TC3`) aun manipulando `?id=<ID_A>`. | `[x]` | 2026-11-29 |
+| `TC-3.10` | Profesor | Ejecutar `"Cerrar sesión"` y luego abrir `profesor/cursos.php` | Sesión y cookie eliminadas; vuelve a `login.php` y el nuevo acceso exige autenticarse. | Aprobado: cookie expirada (`Max-Age=0`) y reacceso redirigido `302` a `login.php`. | `[x]` | 2026-11-29 |
+| `TC-3.11` | Estudiante | Ejecutar `"Cerrar sesión"` y luego abrir `estudiante/historial.php` | Sesión y cookie eliminadas; vuelve a `login.php` y el nuevo acceso exige autenticarse. | Aprobado: cookie expirada (`Max-Age=0`) y reacceso redirigido `302` a `login.php`. | `[x]` | 2026-11-29 |
+| `TC-3.12` | Todos | Integridad de BD tras operaciones rechazadas | El conteo y filas de `usuarios` permanecen intactos tras accesos 403 o intentos manipulados. | Aprobado en MySQL y phpMyAdmin: snapshot 100% idéntico antes y después (`3` filas intactas). | `[x]` | 2026-11-29 |
 
 ### Comandos guía para Subtarea 3.4
 

@@ -21,11 +21,11 @@ Fuente de verdad del backlog (`SISTEMADEG-1` a `SISTEMADEG-18`). Marcar `[x]` ú
 | `SISTEMADEG-11` | Subtarea 2.3. Crear y conservar la sesión | `2.2` | 2026-11-26 | 2026-11-27 | `[x]` |
 | `SISTEMADEG-12` | Subtarea 2.4. Redirigir al usuario según su rol | `2.3` | 2026-11-27 | 2026-11-27 | `[x]` |
 | `SISTEMADEG-13` | Subtarea 2.5. Implementar y comprobar el cierre de sesión | `2.4` | 2026-11-27 | 2026-11-27 | `[x]` |
-| `SISTEMADEG-14` | **Tarea 3. Garantizar el acceso a las funciones correspondientes a cada rol** | `Tarea 2` | 2026-11-26 | 2026-11-27 | `[ ]` |
+| `SISTEMADEG-14` | **Tarea 3. Garantizar el acceso a las funciones correspondientes a cada rol** | `Tarea 2` | 2026-11-26 | 2026-11-27 | `[x]` |
 | `SISTEMADEG-15` | Subtarea 3.1. Comprobar la autenticación en páginas protegidas | `2.4`, `2.5` | 2026-11-26 | 2026-11-27 | `[x]` |
-| `SISTEMADEG-16` | Subtarea 3.2. Comprobar los permisos por rol | `3.1` | 2026-11-26 | 2026-11-27 | `[ ]` |
-| `SISTEMADEG-17` | Subtarea 3.3. Vincular el acceso con la identidad de la sesión | `3.2` | 2026-11-27 | 2026-11-27 | `[ ]` |
-| `SISTEMADEG-18` | Subtarea 3.4. Verificar los accesos del módulo completo | `3.3` | 2026-11-27 | 2026-11-27 | `[ ]` |
+| `SISTEMADEG-16` | Subtarea 3.2. Comprobar los permisos por rol | `3.1` | 2026-11-26 | 2026-11-27 | `[x]` |
+| `SISTEMADEG-17` | Subtarea 3.3. Vincular el acceso con la identidad de la sesión | `3.2` | 2026-11-27 | 2026-11-27 | `[x]` |
+| `SISTEMADEG-18` | Subtarea 3.4. Verificar los accesos del módulo completo | `3.3` | 2026-11-27 | 2026-11-27 | `[x]` |
 
 ---
 
@@ -121,21 +121,21 @@ Fuente de verdad del backlog (`SISTEMADEG-1` a `SISTEMADEG-18`). Marcar `[x]` ú
 - [x] Se comprueban visitas directas antes de ingresar y después de cerrar sesión.
 
 #### `SISTEMADEG-16` — Subtarea 3.2. Comprobar los permisos por rol
-- [ ] Existe una comprobación compartida del rol requerido.
-- [ ] Las páginas y operaciones exclusivas del profesor exigen el rol `PROFESOR`.
-- [ ] Las pantallas exclusivas del estudiante exigen el rol `ESTUDIANTE`.
-- [ ] Un rol no autorizado recibe una respuesta `403` (`403 — Acceso denegado`) y se detiene la operación.
-- [ ] Los permisos funcionan aunque el usuario escriba directamente la dirección.
+- [x] Existe una comprobación compartida del rol requerido.
+- [x] Las páginas y operaciones exclusivas del profesor exigen el rol `PROFESOR`.
+- [x] Las pantallas exclusivas del estudiante exigen el rol `ESTUDIANTE`.
+- [x] Un rol no autorizado recibe una respuesta `403` (`403 — Acceso denegado`) y se detiene la operación.
+- [x] Los permisos funcionan aunque el usuario escriba directamente la dirección.
 
 #### `SISTEMADEG-17` — Subtarea 3.3. Vincular el acceso con la identidad de la sesión
-- [ ] Las pantallas personales utilizan el identificador del usuario autenticado.
-- [ ] El rol y la identidad usados para autorizar el acceso proceden de la sesión creada por el servidor.
-- [ ] Cambiar un identificador o rol enviado desde el navegador impide asumir otra identidad.
-- [ ] Se comprueba el comportamiento con dos cuentas distintas de estudiante.
+- [x] Las pantallas personales utilizan el identificador del usuario autenticado.
+- [x] El rol y la identidad usados para autorizar el acceso proceden de la sesión creada por el servidor.
+- [x] Cambiar un identificador o rol enviado desde el navegador impide asumir otra identidad.
+- [x] Se comprueba el comportamiento con dos cuentas distintas de estudiante.
 
 #### `SISTEMADEG-18` — Subtarea 3.4. Verificar los accesos del módulo completo
-- [ ] Se prueban los accesos como visitante, profesor y estudiante.
-- [ ] Se prueban direcciones directas y solicitudes modificadas.
-- [ ] Se comprueba que las operaciones rechazadas mantienen los datos sin cambios.
-- [ ] Se registran los resultados esperados y obtenidos.
-- [ ] Los fallos encontrados quedan corregidos y comprobados nuevamente.
+- [x] Se prueban los accesos como visitante, profesor y estudiante.
+- [x] Se prueban direcciones directas y solicitudes modificadas.
+- [x] Se comprueba que las operaciones rechazadas mantienen los datos sin cambios.
+- [x] Se registran los resultados esperados y obtenidos.
+- [x] Los fallos encontrados quedan corregidos y comprobados nuevamente.
