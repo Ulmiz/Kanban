@@ -67,15 +67,17 @@ if (is_file($rutaConexion)) {
             'detalle' => 'Conectado a ' . (string) ($config['db']['name'] ?? 'sgap_db'),
         ];
 
-        $stmt = $pdo->query("SHOW TABLES LIKE 'usuarios'");
-        $existeUsuarios = $stmt !== false && $stmt->fetchColumn() !== false;
-        $verificaciones[] = [
-            'nombre' => 'Tabla usuarios',
-            'ok' => $existeUsuarios,
-            'detalle' => $existeUsuarios
-                ? 'Existe y es consultable'
-                : 'No existe aún (ejecuta database/schema.sql)',
-        ];
+        foreach (['usuarios', 'cursos', 'inscripciones'] as $tabla) {
+            $stmt = $pdo->query("SHOW TABLES LIKE '{$tabla}'");
+            $existeTabla = $stmt !== false && $stmt->fetchColumn() !== false;
+            $verificaciones[] = [
+                'nombre' => "Tabla {$tabla}",
+                'ok' => $existeTabla,
+                'detalle' => $existeTabla
+                    ? 'Existe y es consultable'
+                    : 'No existe aún (ejecuta database/schema.sql)',
+            ];
+        }
     } catch (Throwable $e) {
         log_event('ERROR', 'Fallo en diagnóstico de base de datos', ['error' => $e->getMessage()]);
         $verificaciones[] = [

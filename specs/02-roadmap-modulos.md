@@ -4,14 +4,13 @@ Alineado con el documento de requerimientos, el backlog del proyecto (`SISTEMADE
 
 | # | Módulo | Estado SDD | Alcance principal |
 | --- | --- | --- | --- |
-| **1** | **Autenticación** | **Completo (listo para construir)** | Tareas `1`, `2` y `3` (`SISTEMADEG-1` a `SISTEMADEG-18`): registro de estudiantes, script CLI para profesores, inicio/cierre de sesión, redirección por rol y control de acceso `403`. |
-| **2** | **Gestión de cursos** | Borrador (`spec.md`) | Crear cursos (nombre y descripción), código de inscripción único, ver inscritos, editar y archivar cursos, unión del estudiante por código, abrir y cerrar sesiones de clase. |
-| **3** | **Registro de asistencia** | Borrador (`spec.md`) | Código QR con vigencia de 15 minutos y renovación manual; validación de sesión activa + inscripción + vigencia; lista manual presente/ausente y corrección; cierre automático de ausentes al cerrar sesión. |
+| **1** | **Autenticación** | **Completado (`SISTEMADEG-1` a `SISTEMADEG-18`)** | Tareas `1`, `2` y `3`: registro de estudiantes, script CLI para profesores, inicio/cierre de sesión, redirección por rol y control de acceso `403`. |
+| **2** | **Gestión de cursos** | **En progreso (Spec SDD completa)** | Tareas `4`, `5` y `6` (`CUR-01` a `CUR-04`): crear cursos con código único, listar propios y detalle, editar y archivar conservando datos, restricciones del archivado e inscripción por código + vista de inscritos. |
+| **3** | **Registro de asistencia** | Borrador (`spec.md`) | Código QR con vigencia de 15 minutos y renovación manual; validación de sesión activa + inscripción + vigencia; lista manual presente/ausente y cierre automático de ausentes. |
 | **4** | **Participación** | Borrador (`spec.md`) | Botón rápido `+1` por estudiante durante una sesión abierta y opción para deshacer el último punto agregado por error. |
-| **5** | **Reportes y dashboard** | Borrador (`spec.md`) | Dashboard por curso (promedio de asistencia, total de participaciones, sesiones cerradas), tabla individual por estudiante, gráfico por sesión, filtro por fechas, exportación CSV e historial/estadísticas propias del estudiante. |
+| **5** | **Reportes y dashboard** | Borrador (`spec.md`) | Dashboard por curso (promedio de asistencia, total de participaciones, sesiones cerradas), tabla individual, gráfico por sesión, filtro por fechas, exportación CSV e historial/estadísticas propias del estudiante. |
 
 ## Flujo de avance recomendado
 
-1. Completar al 100% el **Módulo 1** siguiendo `specs/modulos/modulo-01-autenticacion/tasks.md` (Subtareas `1.1` → `1.6`, `2.1` → `2.5`, `3.1` → `3.4`).
-2. Cuando se agreguen las tareas del **Módulo 2** desde el Excel/Kanban, generar su `plan.md`, `tasks.md` y `verification.md` en `specs/modulos/modulo-02-cursos/` usando el prompt correspondiente de `specs/prompts-gemini.md`.
-3. Repetir secuencialmente con los Módulos 3, 4 y 5.
+1. Completar al 100% el **Módulo 2** siguiendo `specs/modulos/modulo-02-cursos/tasks.md` (Subtareas `4.1` → `6.3`).
+2. Repetir secuencialmente con los Módulos 3, 4 y 5 conforme se incorporen sus tarjetas del tablero.

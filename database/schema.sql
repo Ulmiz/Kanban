@@ -1,4 +1,4 @@
--- Esquema inicial SGAP — Módulo 1: Autenticación (Subtarea 1.1 / SISTEMADEG-2)
+-- Esquema SGAP — Módulos 1 y 2
 
 CREATE DATABASE IF NOT EXISTS sgap_db
     CHARACTER SET utf8mb4
@@ -6,6 +6,7 @@ CREATE DATABASE IF NOT EXISTS sgap_db
 
 USE sgap_db;
 
+-- Módulo 1: Autenticación (Subtarea 1.1 / SISTEMADEG-2)
 CREATE TABLE IF NOT EXISTS usuarios (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(120) NOT NULL,
@@ -14,4 +15,34 @@ CREATE TABLE IF NOT EXISTS usuarios (
     rol ENUM('PROFESOR', 'ESTUDIANTE') NOT NULL,
     creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT uq_usuarios_correo UNIQUE (correo)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Módulo 2: Gestión de cursos (Subtarea 4.1 / CUR-01)
+CREATE TABLE IF NOT EXISTS cursos (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    profesor_id INT UNSIGNED NOT NULL,
+    nombre VARCHAR(150) NOT NULL,
+    descripcion TEXT NULL,
+    codigo_inscripcion VARCHAR(16) NOT NULL,
+    archivado TINYINT(1) NOT NULL DEFAULT 0,
+    creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    actualizado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT uq_cursos_codigo UNIQUE (codigo_inscripcion),
+    CONSTRAINT fk_cursos_profesor FOREIGN KEY (profesor_id)
+        REFERENCES usuarios(id) ON DELETE RESTRICT ON UPDATE CASCADE,
+    INDEX idx_cursos_profesor (profesor_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Módulo 2: Inscripciones de estudiantes a cursos (Subtarea 6.1 / CUR-04)
+CREATE TABLE IF NOT EXISTS inscripciones (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    curso_id INT UNSIGNED NOT NULL,
+    estudiante_id INT UNSIGNED NOT NULL,
+    inscrito_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT uq_inscripciones_curso_estudiante UNIQUE (curso_id, estudiante_id),
+    CONSTRAINT fk_inscripciones_curso FOREIGN KEY (curso_id)
+        REFERENCES cursos(id) ON DELETE RESTRICT ON UPDATE CASCADE,
+    CONSTRAINT fk_inscripciones_estudiante FOREIGN KEY (estudiante_id)
+        REFERENCES usuarios(id) ON DELETE RESTRICT ON UPDATE CASCADE,
+    INDEX idx_inscripciones_estudiante (estudiante_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -2,42 +2,57 @@
 declare(strict_types=1);
 
 require __DIR__ . '/../layouts/header.php';
+
+$listaCursos = is_array($cursos ?? null) ? $cursos : [];
 ?>
 <section class="card">
-    <h1>Panel de cursos</h1>
-    <p class="subtitle">
-        Bienvenido, <strong><?= e((string) ($usuario['nombre'] ?? 'Profesor')) ?></strong>.
-    </p>
-
-    <div class="alert alert-ok" role="status">
-        Sesión activa reconocida con el rol <strong><?= e((string) ($usuario['rol'] ?? 'PROFESOR')) ?></strong>
-        (<?= e((string) ($usuario['correo'] ?? '')) ?>).
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
+        <div>
+            <h1>Panel de cursos</h1>
+            <p class="subtitle" style="margin-bottom:0;">
+                Profesor: <strong><?= e((string) ($usuario['nombre'] ?? 'Profesor')) ?></strong>
+                (<?= e((string) ($usuario['correo'] ?? '')) ?>)
+            </p>
+        </div>
+        <a class="btn btn-primary" href="<?= e(app_url('profesor/curso_crear.php')) ?>">Crear curso</a>
     </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID de cuenta</th>
-                <th>Nombre</th>
-                <th>Correo</th>
-                <th>Rol de sesión</th>
-                <th>Creado en</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>#<?= e((string) ($usuario['id'] ?? '')) ?></td>
-                <td><?= e((string) ($usuario['nombre'] ?? '')) ?></td>
-                <td><?= e((string) ($usuario['correo'] ?? '')) ?></td>
-                <td><span class="badge"><?= e((string) ($usuario['rol'] ?? '')) ?></span></td>
-                <td><?= e((string) ($usuario['creado_en'] ?? '')) ?></td>
-            </tr>
-        </tbody>
-    </table>
-
-    <p style="margin-top: 1rem;">
-        Aquí podrás crear cursos, generar códigos de inscripción, abrir sesiones de clase y registrar asistencias y participaciones en los siguientes módulos.
-    </p>
+    <?php if ($listaCursos === []): ?>
+        <div class="alert alert-warn" style="margin-top: 1.25rem;" role="status">
+            <strong>Aún no has creado ningún curso.</strong>
+            <p>Usa el botón "Crear curso" para registrar tu primer grupo y generar su código de inscripción.</p>
+        </div>
+    <?php else: ?>
+        <table style="margin-top: 1.25rem;">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Código de inscripción</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($listaCursos as $curso): ?>
+                    <?php $estaArchivado = ((int) $curso['archivado']) === 1; ?>
+                    <tr>
+                        <td><?= e((string) $curso['nombre']) ?></td>
+                        <td><code><?= e((string) $curso['codigo_inscripcion']) ?></code></td>
+                        <td>
+                            <?php if ($estaArchivado): ?>
+                                <span class="badge" style="background:#f3f4f6;color:#374151;border-color:#d1d5db;">Archivado</span>
+                            <?php else: ?>
+                                <span class="badge" style="background:#ecfdf5;color:#065f46;border-color:#10b981;">Activo</span>
+                            <?php endif; ?>
+                        </td>
+                        <td>
+                            <a class="btn btn-secondary" href="<?= e(app_url('profesor/curso_detalle.php?id=' . (int) $curso['id'])) ?>">Ver detalle</a>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    <?php endif; ?>
 </section>
 <?php
 require __DIR__ . '/../layouts/footer.php';
