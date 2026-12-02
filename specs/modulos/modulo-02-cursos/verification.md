@@ -43,3 +43,19 @@ Casos de prueba para verificar las **Tareas 4, 5 y 6** (Subtareas `4.1` a `6.3`)
 | `TC-6.6` | `6.2` / `5.3` | Intento de inscripción por código en curso archivado | Rechaza la inscripción con mensaje claro sin alterar inscripciones previas. | APROBADA | `[x]` | `verify_6_2.php`, `subtarea-6.2-curso-archivado.png`, `evidencia-subtarea-6.2.md` |
 | `TC-6.7` | `6.3` | Listado de inscritos en detalle del curso (vacío vs con alumnos) | Sin inscritos muestra aviso; tras inscripción muestra nombre y correo y el estudiante ve el curso en su historial. | APROBADA | `[x]` | `tests/verificar_modulo2.php`, `subtarea-6.3-sin-inscritos.png`, `subtarea-6.3-estudiante-inscrito.png`, `subtarea-6.3-profesor-ve-inscritos.png`, `evidencia-subtarea-6.3.md` |
 | `TC-6.8` | `6.3` | Profesor ajeno intenta ver inscritos de otro curso | Responde HTTP `403 — Acceso denegado`. | APROBADA | `[x]` | `subtarea-6.3-profesor-b-403.png`, `evidencia-subtarea-6.3.md` |
+
+---
+
+## Parte D — Verificación de Tarea 7 (`SISTEMADEG-31` a `SISTEMADEG-34`)
+
+| Caso | Subtarea | Escenario | Resultado esperado | Resultado obtenido | Estado | Fecha |
+| --- | --- | --- | --- | --- | --- | --- |
+| `TC-7.1` | `7.1` | Estructura de tabla `sesiones_clase` en MySQL | Columnas `id`, `curso_id` (FK a `cursos`), `fecha`, `estado` (`ENUM('ABIERTA','CERRADA') DEFAULT 'ABIERTA'`). | APROBADA | `[x]` | `verify_7_1.php`, `subtarea-7.1-health.png`, `subtarea-7.1-estructura-sesiones.png`, `evidencia-subtarea-7.1.md` |
+| `TC-7.2` | `7.2` | Creación válida de sesión con fecha | Guarda sesión en curso activo con fecha e estado inicial `ABIERTA`; redirige al detalle. | APROBADA | `[x]` | `verify_7_2.php`, `subtarea-7.2-sesion-creada-detalle.png`, `evidencia-subtarea-7.2.md` |
+| `TC-7.3` | `7.2` | Fecha inválida o vacía | Rechaza sin insertar y muestra error claro en español. | APROBADA | `[x]` | `verify_7_2.php`, `subtarea-7.2-fecha-invalida.png`, `evidencia-subtarea-7.2.md` |
+| `TC-7.4` | `7.2` | Intento de crear sesión en curso archivado | Responde HTTP `409` sin insertar sesión. | APROBADA | `[x]` | `verify_7_2.php`, `subtarea-7.2-curso-archivado-409.png`, `evidencia-subtarea-7.2.md` |
+| `TC-7.5` | `7.2` | Listado en curso y bloqueo a usuario sin permisos (`403`) | Detalle del curso lista fecha/estado con enlace a detalle; profesor ajeno y estudiante reciben `403`. | APROBADA | `[x]` | `verify_7_2.php`, `subtarea-7.2-listado-sesiones.png`, `subtarea-7.2-sin-permisos-403.png`, `evidencia-subtarea-7.2.md` |
+| `TC-7.6` | `7.3` | Confirmación de cierre (`Cancelar` vs `Confirmar cierre`) | `Cancelar` conserva `ABIERTA`; `Confirmar cierre` cambia a `CERRADA` conservando fecha e información. | APROBADA | `[x]` | `verify_7_3.php`, `subtarea-7.3-confirmacion-cierre.png`, `subtarea-7.3-cancelar-abierta.png`, `subtarea-7.3-cerrada-ok.png`, `evidencia-subtarea-7.3.md` |
+| `TC-7.7` | `7.3` | Idempotencia al repetir cierre | Repetir cierre conserva `CERRADA`, fecha y `cerrada_en` sin alterar información. | APROBADA | `[x]` | `verify_7_3.php`, `subtarea-7.3-repetir-cierre.png`, `evidencia-subtarea-7.3.md` |
+| `TC-7.8` | `7.3` | Profesor ajeno o estudiante intenta cerrar sesión | Responde HTTP `403 — Acceso denegado` sin modificar la sesión. | APROBADA | `[x]` | `verify_7_3.php`, `subtarea-7.3-profesor-b-403.png`, `evidencia-subtarea-7.3.md` |
+| `TC-7.9` | `7.3` | Recorrido completo CLI `tests/verificar_tarea7.php` | Todas las aserciones de creación, consulta y cierre aprueban sin residuos en BD. | APROBADA | `[x]` | `tests/verificar_tarea7.php` (`9/9 PASS`) |

@@ -17,6 +17,9 @@ Este plan traduce cada subtarea de `spec.md` a tablas SQL, archivos PHP, firmas 
 | **6.1** | `database/schema.sql`, `src/cursos/inscripciones.php`, `public/health.php` | Tabla `inscripciones`, `UNIQUE(curso_id, estudiante_id)`, verificación de rol `'ESTUDIANTE'` |
 | **6.2** | `src/cursos/inscripciones.php`, `public/estudiante/inscribirse.php`, `public/estudiante/historial.php`, `views/estudiante/historial.php` | `inscribir_estudiante_por_codigo(PDO $pdo, int $estudianteId, string $codigo): array` |
 | **6.3** | `src/cursos/inscripciones.php`, `public/profesor/curso_detalle.php`, `views/profesor/curso_detalle.php`, `public/estudiante/historial.php`, `views/estudiante/historial.php`, `tests/verificar_modulo2.php` | `listar_inscritos_curso(PDO $pdo, int $cursoId): array`, `listar_cursos_estudiante(PDO $pdo, int $estudianteId): array` |
+| **7.1** | `database/schema.sql`, `src/cursos/sesiones.php`, `public/health.php` | Tabla `sesiones_clase` (`id`, `curso_id -> cursos(id)`, `fecha DATE`, `estado ENUM('ABIERTA','CERRADA') DEFAULT 'ABIERTA'`, `creado_en`, `cerrada_en`) |
+| **7.2** | `src/cursos/sesiones.php`, `public/profesor/sesion_nueva.php`, `views/profesor/sesion_nueva.php`, `public/profesor/sesion_detalle.php`, `views/profesor/sesion_detalle.php`, `public/profesor/curso_detalle.php`, `views/profesor/curso_detalle.php` | `validar_fecha_sesion()`, `crear_sesion_clase()`, `listar_sesiones_curso()`, `obtener_sesion_de_profesor()` |
+| **7.3** | `src/cursos/sesiones.php`, `public/profesor/sesion_cerrar.php`, `views/profesor/sesion_cerrar.php`, `views/profesor/sesion_detalle.php`, `tests/verificar_tarea7.php` | `cerrar_sesion_clase()` (confirmación explícita, idempotencia, propiedad de propietario) |
 
 ---
 
@@ -123,3 +126,18 @@ Este plan traduce cada subtarea de `spec.md` a tablas SQL, archivos PHP, firmas 
 2. Actualizar `public/profesor/curso_detalle.php` + `views/profesor/curso_detalle.php` para mostrar la tabla de inscritos (`Nombre`, `Correo`, `Fecha de inscripción`) o aviso `"Aún no hay estudiantes inscritos en este curso."`.
 3. Actualizar `public/estudiante/historial.php` + `views/estudiante/historial.php` para mostrar el formulario de inscripción por código y la tabla de cursos en los que el estudiante está inscrito (incluyendo estado Activo/Archivado y nombre del profesor).
 4. Crear `tests/verificar_modulo2.php` cubriendo los flujos de Tareas 4, 5 y 6.
+
+### Subtarea 7.1 — Preparar el almacenamiento de sesiones de clase (`SISTEMADEG-32`)
+1. `database/schema.sql`: añadir `sesiones_clase` (`id`, `curso_id`, `fecha`, `estado ENUM('ABIERTA','CERRADA') DEFAULT 'ABIERTA'`, `creado_en`, `cerrada_en`, `fk_sesiones_curso -> cursos(id)`).
+2. `public/health.php`: añadir chequeo de tabla `sesiones_clase`.
+3. `src/cursos/sesiones.php`: funciones base `validar_fecha_sesion()`, `mapear_sesion()`, `obtener_sesion_por_id()`, `obtener_sesion_de_profesor()`, `listar_sesiones_curso()`, `crear_sesion_clase()`, `cerrar_sesion_clase()`.
+
+### Subtarea 7.2 — Crear y listar sesiones de clase (`SISTEMADEG-33`)
+1. `public/profesor/sesion_nueva.php` y `views/profesor/sesion_nueva.php`: si el curso está archivado responde HTTP `409`; si está activo muestra formulario con `fecha` (`type="date"`) y valida en servidor con `crear_sesion_clase()`, redirigiendo a `profesor/sesion_detalle.php?id=...`.
+2. `public/profesor/sesion_detalle.php` y `views/profesor/sesion_detalle.php`: protege con `PROFESOR` + propietario y muestra `Fecha`, `Estado`, `Creada en` y `Cerrada en`.
+3. `public/profesor/curso_detalle.php` y `views/profesor/curso_detalle.php`: agrega la tabla **Sesiones de clase** con fecha, estado y enlace `Ver detalle`.
+
+### Subtarea 7.3 — Implementar y comprobar el cierre de sesiones (`SISTEMADEG-34`)
+1. `public/profesor/sesion_cerrar.php` y `views/profesor/sesion_cerrar.php`: protege con `PROFESOR` + propietario; en `GET` solicita confirmación (`Confirmar cierre` vs `Cancelar`); en `POST` invoca `cerrar_sesion_clase()` de forma idempotente (conservando `cerrada_en` y datos) y redirige a `profesor/sesion_detalle.php?id=...`.
+2. `views/profesor/sesion_detalle.php`: muestra botón `Cerrar sesión` solo cuando la sesión está `ABIERTA` y aviso informativo cuando está `CERRADA`.
+3. `tests/verificar_tarea7.php`: prueba CLI integral de creación `ABIERTA`, fecha inválida, curso archivado, listado/detalle, cierre `CERRADA`, idempotencia y control de permisos.

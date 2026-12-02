@@ -86,5 +86,45 @@ $descripcion = (string) ($curso['descripcion'] ?? '');
         </table>
     <?php endif; ?>
 </section>
+
+<section class="card" style="margin-top:1.5rem;">
+    <h2>Sesiones de clase (<?= count($sesiones ?? []) ?>)</h2>
+
+    <?php if (empty($sesiones)): ?>
+        <p class="subtitle">Aún no se han registrado sesiones de clase en este curso.</p>
+    <?php else: ?>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Fecha</th>
+                    <th>Estado</th>
+                    <th>Creada en</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($sesiones as $sesion): ?>
+                    <?php $abierta = ((string) ($sesion['estado'] ?? '')) === 'ABIERTA'; ?>
+                    <tr>
+                        <td>#<?= e((string) $sesion['id']) ?></td>
+                        <td><?= e((string) $sesion['fecha']) ?></td>
+                        <td>
+                            <?php if ($abierta): ?>
+                                <span class="badge" style="background:#ecfdf5;color:#065f46;border-color:#10b981;">ABIERTA</span>
+                            <?php else: ?>
+                                <span class="badge" style="background:#f3f4f6;color:#374151;border-color:#d1d5db;">CERRADA</span>
+                            <?php endif; ?>
+                        </td>
+                        <td><?= e((string) $sesion['creado_en']) ?></td>
+                        <td>
+                            <a class="btn btn-secondary" href="<?= e(app_url('profesor/sesion_detalle.php?id=' . (int) $sesion['id'])) ?>">Ver detalle</a>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    <?php endif; ?>
+</section>
 <?php
 require __DIR__ . '/../layouts/footer.php';

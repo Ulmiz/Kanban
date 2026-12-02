@@ -20,6 +20,10 @@ Requisitos relacionados: `CUR-01`, `CUR-02`, `CUR-03`, `CUR-04`. Periodo previst
 | Subtarea 6.1. Preparar el almacenamiento de inscripciones | `CUR-04` | `4.1` | 2026-12-01 | 2026-12-01 | `[x]` |
 | Subtarea 6.2. Implementar la inscripción mediante código | `CUR-04` | `6.1`, `5.3` | 2026-12-01 | 2026-12-01 | `[x]` |
 | Subtarea 6.3. Mostrar y comprobar los inscritos del curso | `CUR-03`, `CUR-04` | `6.2`, `4.3` | 2026-12-01 | 2026-12-01 | `[x]` |
+| **Tarea 7. Permitir que el profesor abra y cierre sesiones de clase de sus cursos** | `SISTEMADEG-31` | Tarea 6 | 2026-12-01 | 2026-12-01 | `[x]` |
+| Subtarea 7.1. Preparar el almacenamiento de sesiones de clase | `SISTEMADEG-32` | `4.1` | 2026-12-01 | 2026-12-01 | `[x]` |
+| Subtarea 7.2. Crear y listar sesiones de clase | `SISTEMADEG-33` | `7.1`, `5.3` | 2026-12-01 | 2026-12-01 | `[x]` |
+| Subtarea 7.3. Implementar y comprobar el cierre de sesiones | `SISTEMADEG-34` | `7.2` | 2026-12-01 | 2026-12-01 | `[x]` |
 
 ---
 
@@ -85,3 +89,34 @@ Requisitos relacionados: `CUR-01`, `CUR-02`, `CUR-03`, `CUR-04`. Periodo previst
 - [x] El profesor ve nombre y correo de los inscritos de sus cursos; si no hay inscritos, se muestra un aviso.
 - [x] Una inscripción nueva aparece en el listado y el estudiante puede identificar el curso al que se incorporó.
 - [x] Se prueban código inválido, inscripción repetida, curso archivado y acceso a un curso de otro profesor.
+
+---
+
+### Tarea 7 (`SISTEMADEG-31`) — Permitir que el profesor abra y cierre sesiones de clase de sus cursos
+- [x] El profesor puede crear una sesión en un curso activo propio.
+- [x] La sesión guarda su fecha y comienza con estado **ABIERTA**.
+- [x] El profesor puede consultar las sesiones de su curso.
+- [x] Puede cerrar una sesión abierta mediante confirmación.
+- [x] El cierre cambia su estado a **CERRADA** y conserva su información.
+- [x] El servidor rechaza operaciones de profesores ajenos y estudiantes.
+
+#### Subtarea 7.1 (`SISTEMADEG-32`) — Preparar el almacenamiento de sesiones de clase
+- [x] Cada sesión tiene identificador, curso, fecha y estado.
+- [x] El estado admite **ABIERTA** y **CERRADA**.
+- [x] La sesión se relaciona con un curso existente.
+- [x] La creación guarda inicialmente el estado **ABIERTA**.
+
+#### Subtarea 7.2 (`SISTEMADEG-33`) — Crear y listar sesiones de clase
+- [x] El profesor puede indicar una fecha válida y crear la sesión.
+- [x] El servidor verifica propiedad y estado activo del curso.
+- [x] El listado muestra fecha y estado de cada sesión del curso seleccionado.
+- [x] Cada sesión permite abrir su detalle.
+- [x] Se prueban fecha inválida, curso archivado y acceso de un usuario sin permisos.
+
+#### Subtarea 7.3 (`SISTEMADEG-34`) — Implementar y comprobar el cierre de sesiones
+- [x] Cerrar una sesión solicita confirmación.
+- [x] Confirmar cambia una sesión abierta a **CERRADA**.
+- [x] Cancelar mantiene la sesión abierta.
+- [x] Repetir el cierre conserva el estado y la información.
+- [x] El servidor verifica que la sesión pertenezca a un curso del profesor autenticado.
+- [x] Se comprueba el recorrido de creación, consulta y cierre.

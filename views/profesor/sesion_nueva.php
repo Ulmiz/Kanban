@@ -27,16 +27,43 @@ require __DIR__ . '/../layouts/header.php';
         <p class="subtitle">
             Los cursos archivados conservan su historial para consulta, pero el servidor bloquea la apertura de nuevas sesiones o nuevas inscripciones.
         </p>
-    <?php else: ?>
-        <div class="alert alert-success" role="status">
-            El curso está activo y habilitado para registrar nuevas sesiones de clase (Módulo 3 — Asistencia).
+        <div class="actions">
+            <a class="btn btn-secondary" href="<?= e(app_url('profesor/curso_detalle.php?id=' . (int) $curso['id'])) ?>">Volver al detalle del curso</a>
+            <a class="btn btn-secondary" href="<?= e(app_url('profesor/cursos.php')) ?>">Volver a mis cursos</a>
         </div>
-    <?php endif; ?>
+    <?php else: ?>
+        <?php if (!empty($errores)): ?>
+            <div class="alert alert-error" role="alert">
+                <?php foreach ($errores as $error): ?>
+                    <div><?= e((string) $error) ?></div>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
 
-    <div class="actions">
-        <a class="btn btn-secondary" href="<?= e(app_url('profesor/curso_detalle.php?id=' . (int) $curso['id'])) ?>">Volver al detalle del curso</a>
-        <a class="btn btn-secondary" href="<?= e(app_url('profesor/cursos.php')) ?>">Volver a mis cursos</a>
-    </div>
+        <p class="subtitle">
+            Al abrir la sesión se registrará con la fecha seleccionada y comenzará en estado <strong>ABIERTA</strong>.
+        </p>
+
+        <form method="post" action="<?= e(app_url('profesor/sesion_nueva.php?curso_id=' . (int) $curso['id'])) ?>" novalidate>
+            <input type="hidden" name="curso_id" value="<?= e((string) $curso['id']) ?>">
+
+            <div class="form-group">
+                <label for="fecha">Fecha de la sesión</label>
+                <input
+                    id="fecha"
+                    name="fecha"
+                    type="date"
+                    value="<?= e((string) ($fechaValor ?? '')) ?>"
+                    required
+                >
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="btn btn-primary">Abrir sesión</button>
+                <a class="btn btn-secondary" href="<?= e(app_url('profesor/curso_detalle.php?id=' . (int) $curso['id'])) ?>">Volver al detalle del curso</a>
+            </div>
+        </form>
+    <?php endif; ?>
 </section>
 <?php
 require __DIR__ . '/../layouts/footer.php';

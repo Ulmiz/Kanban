@@ -46,3 +46,16 @@ CREATE TABLE IF NOT EXISTS inscripciones (
         REFERENCES usuarios(id) ON DELETE RESTRICT ON UPDATE CASCADE,
     INDEX idx_inscripciones_estudiante (estudiante_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Módulo 2: Sesiones de clase por curso (Subtarea 7.1 / SISTEMADEG-32)
+CREATE TABLE IF NOT EXISTS sesiones_clase (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    curso_id INT UNSIGNED NOT NULL,
+    fecha DATE NOT NULL,
+    estado ENUM('ABIERTA', 'CERRADA') NOT NULL DEFAULT 'ABIERTA',
+    creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    cerrada_en TIMESTAMP NULL DEFAULT NULL,
+    CONSTRAINT fk_sesiones_curso FOREIGN KEY (curso_id)
+        REFERENCES cursos(id) ON DELETE RESTRICT ON UPDATE CASCADE,
+    INDEX idx_sesiones_curso_fecha (curso_id, fecha)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

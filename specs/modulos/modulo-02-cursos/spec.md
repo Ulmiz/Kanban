@@ -3,7 +3,7 @@
 - **Proyecto:** Sistema de Gestión de Asistencias y Participación en Clases (`SGAP`)
 - **Requisitos relacionados:** `CUR-01`, `CUR-02`, `CUR-03`, `CUR-04`
 - **Periodo previsto:** 29 de noviembre al 1 de diciembre de 2026 (límite de cuatro tarjetas en proceso, una tarea principal por día).
-- **Tareas cubiertas:** **Tarea 4** (`4.1`–`4.3`), **Tarea 5** (`5.1`–`5.3`) y **Tarea 6** (`6.1`–`6.3`).
+- **Tareas cubiertas:** **Tarea 4** (`4.1`–`4.3`), **Tarea 5** (`5.1`–`5.3`), **Tarea 6** (`6.1`–`6.3`) y **Tarea 7** (`7.1`–`7.3`, `SISTEMADEG-31` a `SISTEMADEG-34`).
 
 ---
 
@@ -93,3 +93,37 @@ Permitir que cada profesor cree, consulte, actualice y archive sus propios curso
 - El profesor ve `nombre` y `correo` de los inscritos de sus cursos en el detalle del curso; si no hay inscritos, se muestra un aviso claro.
 - Una inscripción nueva aparece en el listado del profesor y el estudiante puede identificar el curso al que se incorporó en su pantalla.
 - Se prueban código inválido, inscripción repetida, curso archivado y acceso a un curso de otro profesor.
+
+---
+
+### Tarea 7 (`SISTEMADEG-31`) — Permitir que el profesor abra y cierre sesiones de clase de sus cursos
+- **Inicio y fin:** 01/12/2026 | **Módulo:** Módulo de Gestión de Cursos | **Requisito relacionado:** apertura y cierre de sesiones de clase para asistencia y participación.
+- **Descripción:** El profesor podrá crear sesiones de clase con fecha, consultar su estado y cerrarlas al terminar. Estas sesiones serán utilizadas por asistencia y participación.
+- **Criterios de aceptación de la tarea:**
+  - El profesor puede crear una sesión en un curso activo propio.
+  - La sesión guarda su fecha y comienza con estado **ABIERTA**.
+  - El profesor puede consultar las sesiones de su curso.
+  - Puede cerrar una sesión abierta mediante confirmación.
+  - El cierre cambia su estado a **CERRADA** y conserva su información.
+  - El servidor rechaza operaciones de profesores ajenos y estudiantes (`403 — Acceso denegado`).
+
+#### Subtarea 7.1 (`SISTEMADEG-32`) — Preparar el almacenamiento de sesiones de clase
+- Cada sesión tiene identificador (`id`), curso (`curso_id`), fecha (`fecha`) y estado (`estado`).
+- El estado admite **ABIERTA** y **CERRADA**.
+- La sesión se relaciona con un curso existente (`FOREIGN KEY` a `cursos(id)`).
+- La creación guarda inicialmente el estado **ABIERTA**.
+
+#### Subtarea 7.2 (`SISTEMADEG-33`) — Crear y listar sesiones de clase
+- El profesor puede indicar una fecha válida y crear la sesión.
+- El servidor verifica propiedad y estado activo del curso.
+- El listado muestra fecha y estado de cada sesión del curso seleccionado.
+- Cada sesión permite abrir su detalle.
+- Se prueban fecha inválida, curso archivado y acceso de un usuario sin permisos.
+
+#### Subtarea 7.3 (`SISTEMADEG-34`) — Implementar y comprobar el cierre de sesiones
+- Cerrar una sesión solicita confirmación.
+- Confirmar cambia una sesión abierta a **CERRADA**.
+- Cancelar mantiene la sesión abierta.
+- Repetir el cierre conserva el estado y la información.
+- El servidor verifica que la sesión pertenezca a un curso del profesor autenticado.
+- Se comprueba el recorrido de creación, consulta y cierre.

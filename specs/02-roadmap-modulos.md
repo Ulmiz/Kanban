@@ -5,7 +5,7 @@ Alineado con el documento de requerimientos, el backlog del proyecto (`SISTEMADE
 | # | Módulo | Estado SDD | Alcance principal |
 | --- | --- | --- | --- |
 | **1** | **Autenticación** | **Completado (`SISTEMADEG-1` a `SISTEMADEG-18`)** | Tareas `1`, `2` y `3`: registro de estudiantes, script CLI para profesores, inicio/cierre de sesión, redirección por rol y control de acceso `403`. |
-| **2** | **Gestión de cursos** | **En progreso (Spec SDD completa)** | Tareas `4`, `5` y `6` (`CUR-01` a `CUR-04`): crear cursos con código único, listar propios y detalle, editar y archivar conservando datos, restricciones del archivado e inscripción por código + vista de inscritos. |
+| **2** | **Gestión de cursos** | **Completado (`CUR-01` a `CUR-04`, `SISTEMADEG-31` a `SISTEMADEG-34`)** | Tareas `4`, `5`, `6` y `7` (`CUR-01` a `CUR-04`, `SISTEMADEG-31`): crear cursos con código único, listar propios y detalle, editar y archivar conservando datos, restricciones del archivado, inscripción por código + vista de inscritos y apertura/cierre de sesiones de clase (`sesiones_clase`). |
 | **3** | **Registro de asistencia** | Borrador (`spec.md`) | Código QR con vigencia de 15 minutos y renovación manual; validación de sesión activa + inscripción + vigencia; lista manual presente/ausente y cierre automático de ausentes. |
 | **4** | **Participación** | Borrador (`spec.md`) | Botón rápido `+1` por estudiante durante una sesión abierta y opción para deshacer el último punto agregado por error. |
 | **5** | **Reportes y dashboard** | Borrador (`spec.md`) | Dashboard por curso (promedio de asistencia, total de participaciones, sesiones cerradas), tabla individual, gráfico por sesión, filtro por fechas, exportación CSV e historial/estadísticas propias del estudiante. |
