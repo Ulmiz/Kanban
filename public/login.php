@@ -44,6 +44,12 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                     'usuario_id' => $usuario['id'],
                     'rol' => $usuario['rol'],
                 ]);
+                $destinoPendiente = $_SESSION['destino_post_login'] ?? null;
+                unset($_SESSION['destino_post_login']);
+                $destinoSeguro = is_string($destinoPendiente) ? sanitizar_destino_interno($destinoPendiente) : null;
+                if ($destinoSeguro !== null) {
+                    redirigir($destinoSeguro);
+                }
                 redirigir_segun_rol($usuario['rol']);
             }
         } catch (Throwable $e) {

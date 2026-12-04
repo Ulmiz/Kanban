@@ -11,12 +11,19 @@ require_once __DIR__ . '/usuarios.php';
  *
  * @return array{id: int, nombre: string, correo: string, rol: string}
  */
-function requerir_autenticacion(): array
+function requerir_autenticacion(bool $guardarDestino = false): array
 {
     iniciar_sesion_segura();
     $usuario = usuario_actual();
 
     if ($usuario === null) {
+        if ($guardarDestino) {
+            $destinoSeguro = sanitizar_destino_interno($_SERVER['REQUEST_URI'] ?? null);
+            if ($destinoSeguro !== null) {
+                $_SESSION['destino_post_login'] = $destinoSeguro;
+                set_flash('info', 'Inicia sesión para continuar con tu registro de asistencia.');
+            }
+        }
         log_event('INFO', 'Acceso sin sesión redirigido a login', [
             'ruta' => (string) ($_SERVER['REQUEST_URI'] ?? ''),
             'metodo' => (string) ($_SERVER['REQUEST_METHOD'] ?? 'GET'),
@@ -33,9 +40,9 @@ function requerir_autenticacion(): array
  *
  * @return array{id: int, nombre: string, correo: string, rol: string}
  */
-function requerir_rol(string $rolRequerido): array
+function requerir_rol(string $rolRequerido, bool $guardarDestino = false): array
 {
-    $usuario = requerir_autenticacion();
+    $usuario = requerir_autenticacion($guardarDestino);
 
     if ($usuario['rol'] !== $rolRequerido) {
         log_event('WARN', 'Acceso denegado 403 por rol no autorizado', [
@@ -56,9 +63,9 @@ function requerir_rol(string $rolRequerido): array
  *
  * @return array{id: int, nombre: string, correo: string, rol: string, creado_en: string}
  */
-function cargar_identidad_autenticada(PDO $pdo, string $rolRequerido): array
+function cargar_identidad_autenticada(PDO $pdo, string $rolRequerido, bool $guardarDestino = false): array
 {
-    $usuarioSesion = requerir_rol($rolRequerido);
+    $usuarioSesion = requerir_rol($rolRequerido, $guardarDestino);
 
     foreach (['id', 'usuario_id', 'rol'] as $parametro) {
         if (isset($_GET[$parametro]) || isset($_POST[$parametro])) {

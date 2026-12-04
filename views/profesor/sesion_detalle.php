@@ -54,6 +54,8 @@ $cerradaEn = $sesion['cerrada_en'] ?? null;
     </table>
 
     <div class="actions">
+        <a class="btn btn-primary" href="<?= e(app_url('profesor/sesion_qr.php?id=' . (int) $sesion['id'])) ?>">Código QR de asistencia</a>
+        <a class="btn btn-secondary" href="<?= e(app_url('profesor/sesion_asistencia.php?id=' . (int) $sesion['id'])) ?>">Lista de asistencia</a>
         <?php if ($estaAbierta): ?>
             <a class="btn btn-primary" style="background:#b91c1c;border-color:#991b1b;" href="<?= e(app_url('profesor/sesion_cerrar.php?id=' . (int) $sesion['id'])) ?>">Cerrar sesión</a>
         <?php endif; ?>

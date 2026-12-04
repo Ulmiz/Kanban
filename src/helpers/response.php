@@ -65,6 +65,48 @@ function app_url(string $ruta = ''): string
 }
 
 /**
+ * Construye una URL absoluta (http/https + host + app_url) para enlaces QR escaneables desde móvil.
+ */
+function app_url_absoluta(string $ruta = ''): string
+{
+    $esHttps = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+    $esquema = $esHttps ? 'https' : 'http';
+    $hostRaw = trim((string) ($_SERVER['HTTP_HOST'] ?? 'localhost'));
+    $host = preg_replace('/[^A-Za-z0-9.\-:\[\]]/', '', $hostRaw);
+    if (!is_string($host) || $host === '') {
+        $host = 'localhost';
+    }
+
+    return $esquema . '://' . $host . app_url($ruta);
+}
+
+/**
+ * Valida que una ruta de retorno post-login sea interna (inicia con '/' simple, sin esquema ni saltos).
+ */
+function sanitizar_destino_interno(?string $destino): ?string
+{
+    if ($destino === null) {
+        return null;
+    }
+
+    $limpio = trim($destino);
+    if ($limpio === '' || str_contains($limpio, "\r") || str_contains($limpio, "\n")) {
+        return null;
+    }
+
+    if (!str_starts_with($limpio, '/') || str_starts_with($limpio, '//')) {
+        return null;
+    }
+
+    $partes = parse_url($limpio);
+    if ($partes === false || isset($partes['scheme']) || isset($partes['host'])) {
+        return null;
+    }
+
+    return $limpio;
+}
+
+/**
  * Envía una redirección HTTP y detiene la ejecución inmediatamente.
  */
 function redirigir(string $ruta): never

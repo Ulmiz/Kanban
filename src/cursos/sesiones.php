@@ -48,9 +48,15 @@ function mapear_sesion(array $fila): array
         'curso_id' => (int) $fila['curso_id'],
         'fecha' => (string) $fila['fecha'],
         'estado' => (string) $fila['estado'],
+        'qr_token' => ($fila['qr_token'] ?? null) !== null ? (string) $fila['qr_token'] : null,
+        'qr_expira_en' => ($fila['qr_expira_en'] ?? null) !== null ? (string) $fila['qr_expira_en'] : null,
         'creado_en' => (string) $fila['creado_en'],
         'cerrada_en' => $fila['cerrada_en'] !== null ? (string) $fila['cerrada_en'] : null,
     ];
+
+    if (array_key_exists('qr_vigente', $fila)) {
+        $sesion['qr_vigente'] = ((int) $fila['qr_vigente']) === 1;
+    }
 
     if (array_key_exists('curso_nombre', $fila)) {
         $sesion['curso_nombre'] = (string) $fila['curso_nombre'];
@@ -79,7 +85,9 @@ function obtener_sesion_por_id(PDO $pdo, int $sesionId): ?array
         return null;
     }
 
-    $sql = 'SELECT s.id, s.curso_id, s.fecha, s.estado, s.creado_en, s.cerrada_en,
+    $sql = 'SELECT s.id, s.curso_id, s.fecha, s.estado, s.qr_token, s.qr_expira_en,
+                   s.creado_en, s.cerrada_en,
+                   (s.qr_expira_en IS NOT NULL AND s.qr_expira_en > NOW()) AS qr_vigente,
                    c.nombre AS curso_nombre, c.codigo_inscripcion AS curso_codigo,
                    c.archivado AS curso_archivado, c.profesor_id
             FROM sesiones_clase s
@@ -141,7 +149,7 @@ function obtener_sesion_de_profesor(PDO $pdo, int $sesionId, int $profesorId): a
  */
 function listar_sesiones_curso(PDO $pdo, int $cursoId): array
 {
-    $sql = 'SELECT id, curso_id, fecha, estado, creado_en, cerrada_en
+    $sql = 'SELECT id, curso_id, fecha, estado, qr_token, qr_expira_en, creado_en, cerrada_en
             FROM sesiones_clase
             WHERE curso_id = :curso_id
             ORDER BY fecha DESC, id DESC';
@@ -254,12 +262,40 @@ function cerrar_sesion_clase(PDO $pdo, int $sesionId, int $profesorId): array
         ];
     }
 
-    $sql = "UPDATE sesiones_clase
-            SET estado = 'CERRADA',
-                cerrada_en = COALESCE(cerrada_en, NOW())
-            WHERE id = :id AND estado = 'ABIERTA'";
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute([':id' => $sesionId]);
+    try {
+        $pdo->beginTransaction();
+
+        $sql = "UPDATE sesiones_clase
+                SET estado = 'CERRADA',
+                    cerrada_en = COALESCE(cerrada_en, NOW())
+                WHERE id = :id AND estado = 'ABIERTA'";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([':id' => $sesionId]);
+
+        $sqlAusentes = "INSERT INTO asistencias (sesion_id, estudiante_id, estado, origen)
+                        SELECT :sid_ins, i.estudiante_id, 'AUSENTE', 'CIERRE_AUTO'
+                        FROM inscripciones i
+                        WHERE i.curso_id = :curso_id
+                          AND NOT EXISTS (
+                              SELECT 1
+                              FROM asistencias a
+                              WHERE a.sesion_id = :sid_chk
+                                AND a.estudiante_id = i.estudiante_id
+                          )";
+        $stmtAusentes = $pdo->prepare($sqlAusentes);
+        $stmtAusentes->execute([
+            ':sid_ins' => $sesionId,
+            ':curso_id' => (int) $sesion['curso_id'],
+            ':sid_chk' => $sesionId,
+        ]);
+
+        $pdo->commit();
+    } catch (Throwable $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        throw $e;
+    }
 
     $sesionActualizada = obtener_sesion_por_id($pdo, $sesionId);
     if ($sesionActualizada === null) {
@@ -273,4 +309,14 @@ function cerrar_sesion_clase(PDO $pdo, int $sesionId, int $profesorId): array
         'mensaje' => 'Sesión cerrada correctamente. Su información se conserva para consulta.',
         'http_status' => 200,
     ];
+}
+
+/**
+ * Indica si la sesión está ABIERTA y tiene un código QR vigente.
+ */
+function sesion_tiene_qr_activo(array $sesion): bool
+{
+    return (string) ($sesion['estado'] ?? '') === 'ABIERTA'
+        && !empty($sesion['qr_token'])
+        && !empty($sesion['qr_vigente']);
 }
