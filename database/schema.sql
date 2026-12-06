@@ -79,3 +79,19 @@ CREATE TABLE IF NOT EXISTS asistencias (
         REFERENCES usuarios(id) ON DELETE RESTRICT ON UPDATE CASCADE,
     INDEX idx_asistencias_estudiante (estudiante_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Módulo 4: Participaciones de estudiantes en sesiones (Subtarea 11.1 / SISTEMADEG-48)
+CREATE TABLE IF NOT EXISTS participaciones (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    sesion_id INT UNSIGNED NOT NULL,
+    estudiante_id INT UNSIGNED NOT NULL,
+    registrado_por INT UNSIGNED NOT NULL,
+    creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_participaciones_sesion FOREIGN KEY (sesion_id)
+        REFERENCES sesiones_clase(id) ON DELETE RESTRICT ON UPDATE CASCADE,
+    CONSTRAINT fk_participaciones_estudiante FOREIGN KEY (estudiante_id)
+        REFERENCES usuarios(id) ON DELETE RESTRICT ON UPDATE CASCADE,
+    CONSTRAINT fk_participaciones_profesor FOREIGN KEY (registrado_por)
+        REFERENCES usuarios(id) ON DELETE RESTRICT ON UPDATE CASCADE,
+    INDEX idx_participaciones_sesion_estudiante (sesion_id, estudiante_id, creado_en, id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

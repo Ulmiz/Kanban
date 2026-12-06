@@ -67,7 +67,7 @@ if (is_file($rutaConexion)) {
             'detalle' => 'Conectado a ' . (string) ($config['db']['name'] ?? 'sgap_db'),
         ];
 
-        foreach (['usuarios', 'cursos', 'inscripciones', 'sesiones_clase', 'asistencias'] as $tabla) {
+        foreach (['usuarios', 'cursos', 'inscripciones', 'sesiones_clase', 'asistencias', 'participaciones'] as $tabla) {
             $stmt = $pdo->query("SHOW TABLES LIKE '{$tabla}'");
             $existeTabla = $stmt !== false && $stmt->fetchColumn() !== false;
             $verificaciones[] = [
