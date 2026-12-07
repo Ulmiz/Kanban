@@ -46,7 +46,10 @@ $listaCursos = is_array($cursos ?? null) ? $cursos : [];
                             <?php endif; ?>
                         </td>
                         <td>
-                            <a class="btn btn-secondary" href="<?= e(app_url('profesor/curso_detalle.php?id=' . (int) $curso['id'])) ?>">Ver detalle</a>
+                            <div class="actions" style="margin-top:0;">
+                                <a class="btn btn-secondary" href="<?= e(app_url('profesor/curso_detalle.php?id=' . (int) $curso['id'])) ?>">Ver detalle</a>
+                                <a class="btn btn-secondary" href="<?= e(app_url('profesor/reportes.php?id=' . (int) $curso['id'])) ?>">Reportes</a>
+                            </div>
                         </td>
                     </tr>
                 <?php endforeach; ?>

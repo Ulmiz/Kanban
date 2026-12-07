@@ -51,7 +51,8 @@ $descripcion = (string) ($curso['descripcion'] ?? '');
     </table>
 
     <div class="actions">
-        <a class="btn btn-primary" href="<?= e(app_url('profesor/curso_editar.php?id=' . (int) $curso['id'])) ?>">Editar curso</a>
+        <a class="btn btn-primary" href="<?= e(app_url('profesor/reportes.php?id=' . (int) $curso['id'])) ?>">Reportes y dashboard</a>
+        <a class="btn btn-secondary" href="<?= e(app_url('profesor/curso_editar.php?id=' . (int) $curso['id'])) ?>">Editar curso</a>
         <?php if (!$estaArchivado): ?>
             <a class="btn btn-primary" href="<?= e(app_url('profesor/sesion_nueva.php?curso_id=' . (int) $curso['id'])) ?>">Nueva sesión de clase</a>
             <a class="btn btn-secondary" href="<?= e(app_url('profesor/curso_archivar.php?id=' . (int) $curso['id'])) ?>">Archivar curso</a>
