@@ -49,7 +49,7 @@ $svgQr = null;
 
 if ($qrActivo && !empty($sesion['qr_token'])) {
     $urlQr = app_url_absoluta('estudiante/asistencia_qr.php?token=' . urlencode((string) $sesion['qr_token']));
-    $svgQr = generar_qr_svg($urlQr, 260);
+    $svgQr = generar_qr_svg($urlQr, 300);
 }
 
 $tituloPagina = 'Código QR de asistencia';

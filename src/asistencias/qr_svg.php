@@ -522,11 +522,19 @@ function generar_qr_svg(string $contenido, int $tamanoPx = 260): string
 
     $paths = [];
     for ($r = 0; $r < $n; $r++) {
-        for ($c = 0; $c < $n; $c++) {
+        $c = 0;
+        while ($c < $n) {
             if ($grid[$r][$c] === 1) {
-                $x = $c + $quiet;
+                $inicio = $c;
+                while ($c < $n && $grid[$r][$c] === 1) {
+                    $c++;
+                }
+                $run = $c - $inicio;
+                $x = $inicio + $quiet;
                 $y = $r + $quiet;
-                $paths[] = "M{$x},{$y}h1v1h-1z";
+                $paths[] = "M{$x},{$y}h{$run}v1h-{$run}z";
+            } else {
+                $c++;
             }
         }
     }
@@ -534,8 +542,8 @@ function generar_qr_svg(string $contenido, int $tamanoPx = 260): string
     $d = implode('', $paths);
     $size = max(120, $tamanoPx);
 
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' . $dim . ' ' . $dim . '" width="' . $size . '" height="' . $size . '" role="img" aria-label="Código QR de asistencia">'
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' . $dim . ' ' . $dim . '" width="' . $size . '" height="' . $size . '" shape-rendering="crispEdges" role="img" aria-label="Código QR de asistencia">'
         . '<rect width="' . $dim . '" height="' . $dim . '" fill="#ffffff"/>'
-        . '<path d="' . $d . '" fill="#111827"/>'
+        . '<path d="' . $d . '" fill="#000000"/>'
         . '</svg>';
 }
